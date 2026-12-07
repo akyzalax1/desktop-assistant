@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.idea/
+.vscode/
+data/
+screenshots/data/
+build/
+dist/
+*.spec
+tests_output.txt
+*.log
+*.db
