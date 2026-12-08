@@ -13,3 +13,5 @@ dist/
 tests_output.txt
 *.log
 *.db
+scripts/tools/
+screenshots/git_graph.png

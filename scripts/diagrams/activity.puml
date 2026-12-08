@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #EEF4FF
+  BorderColor #2B3245
+  FontColor #1F2433
+  ArrowColor #5B4BD6
+  DiamondBackgroundColor #FFF4D6
+  DiamondBorderColor #2B3245
+}
+skinparam activityStartColor #222735
+skinparam activityEndColor #222735
+
+start
+:Запуск и инициализация;
+:Открыть список команд;
+:Выбрать команду;
+
+if (Тип команды?) then (папка или файл)
+  :Проверить путь;
+  if (Путь существует?) then (да)
+    :Открыть объект
+    средствами ОС;
+  else (нет)
+    :Сообщение об ошибке;
+  endif
+else (выключение)
+  :Запросить подтверждение;
+  if (Подтверждено?) then (да)
+    :Выполнить shutdown;
+  else (нет)
+    :Отмена действия;
+    stop
+  endif
+endif
+
+:Записать результат
+в журнал;
+stop
+
+@enduml

@@ -1,0 +1,113 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 20
+skinparam shadowing false
+skinparam nodesep 30
+skinparam ranksep 55
+skinparam padding 4
+skinparam class {
+  BackgroundColor #EEF4FF
+  BorderColor #2B3245
+  HeaderBackgroundColor #DCE6FF
+  ArrowColor #5B4BD6
+  FontColor #1F2433
+  AttributeFontSize 18
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #AAB2C4
+  FontColor #3B4254
+  FontSize 20
+}
+hide empty members
+hide circle
+skinparam classAttributeIconSize 0
+
+package "Интерфейс" {
+  class CharacterWindow
+  class PaletteWindow
+  class CommandsWindow
+  class SettingsWindow
+}
+
+package "Сервисы" {
+  class CommandService {
+    +save()
+    +delete()
+    +search()
+    +execute()
+  }
+  class SettingsService {
+    +get()
+    +set()
+  }
+  class CommandExecutor {
+    +execute()
+  }
+}
+
+package "Репозитории" {
+  class CommandRepository {
+    +add()
+    +update()
+    +delete()
+    +list_all()
+  }
+  class SettingsRepository {
+    +get()
+    +set()
+  }
+  class RunRepository {
+    +add()
+    +recent()
+  }
+}
+
+package "Модели" {
+  class Command {
+    +id: int
+    +name: str
+    +command_type
+    +target: str
+    +options: dict
+  }
+  enum CommandType {
+    OPEN_FOLDER
+    OPEN_FILE
+    SHUTDOWN
+  }
+  class ExecutionResult {
+    +success: bool
+    +message: str
+  }
+}
+
+package "Инфраструктура" {
+  class Database {
+    +connection()
+  }
+  class SystemGateway {
+    +open_path()
+    +shutdown()
+  }
+}
+
+SettingsWindow ..> SettingsService
+CharacterWindow ..> CommandService
+PaletteWindow ..> CommandService
+PaletteWindow ..> CommandExecutor
+CommandsWindow ..> CommandService
+
+CommandService --> CommandRepository
+CommandService --> RunRepository
+CommandService ..> Command
+SettingsService --> SettingsRepository
+CommandExecutor --> SystemGateway
+CommandExecutor ..> ExecutionResult
+
+CommandRepository --> Database
+SettingsRepository --> Database
+RunRepository --> Database
+Command --> CommandType
+@enduml
